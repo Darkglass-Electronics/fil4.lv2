@@ -1,6 +1,7 @@
 
 @LV2NAME@:@URISUFFIX@
-	a lv2:Plugin, doap:Project, lv2:ParaEQPlugin;
+	a lv2:Plugin, doap:Project, lv2:ParaEQPlugin, 
+		<http://www.darkglass.com/lv2/ns#EQBlock>;
 	doap:license <http://usefulinc.com/doap/licenses/gpl> ;
 	doap:developer <http://gareus.org/rgareus#me> ;
 	doap:maintainer [

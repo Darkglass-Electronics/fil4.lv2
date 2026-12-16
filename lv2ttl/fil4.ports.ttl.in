@@ -12,6 +12,8 @@
 	@VERSION@
 	doap:name "Parametric EQ";
 	<http://www.darkglass.com/lv2/ns#abbreviation> "PEQ";
+	<http://www.darkglass.com/lv2/ns#blockImageOn> <darkglass-assets/fil4#mono_on.png>;
+	<http://www.darkglass.com/lv2/ns#blockImageOff> <darkglass-assets/fil4#mono_off.png>;
 	lv2:requiredFeature urid:map ;
 	lv2:extensionData idpy:interface, state:interface @SIGNATURE@;
 	lv2:optionalFeature lv2:hardRTCapable, idpy:queue_draw, opts:options ;

@@ -126,6 +126,7 @@ endif
 ifneq ($(MOD),)
   targets+=$(BUILDDIR)modgui
 endif
+targets+=$(BUILDDIR)darkglass-assets
 
 ###############################################################################
 # extract versions
@@ -314,6 +315,10 @@ $(BUILDDIR)modgui: modgui/
 	@mkdir -p $(BUILDDIR)/modgui
 	cp -r modgui/* $(BUILDDIR)modgui/
 
+$(BUILDDIR)darkglass-assets: darkglass-assets/
+	@mkdir -p $(BUILDDIR)/darkglass-assets
+	cp -r darkglass-assets/* $(BUILDDIR)darkglass-assets/
+
 ###############################################################################
 # install/uninstall/clean target definitions
 
@@ -336,6 +341,8 @@ ifneq ($(MOD),)
 	install -d $(DESTDIR)$(LV2DIR)/$(BUNDLE)/modgui
 	install -t $(DESTDIR)$(LV2DIR)/$(BUNDLE)/modgui $(BUILDDIR)modgui/*
 endif
+	install -d $(DESTDIR)$(LV2DIR)/$(BUNDLE)/darkglass-assets
+	install -t $(DESTDIR)$(LV2DIR)/$(BUNDLE)/darkglass-assets $(BUILDDIR)darkglass-assets/*
 
 uninstall-bin:
 	rm -f $(DESTDIR)$(LV2DIR)/$(BUNDLE)/manifest.ttl
@@ -343,6 +350,7 @@ uninstall-bin:
 	rm -f $(DESTDIR)$(LV2DIR)/$(BUNDLE)/$(LV2NAME)$(LIB_EXT)
 	rm -f $(DESTDIR)$(LV2DIR)/$(BUNDLE)/$(LV2GUI)$(LIB_EXT)
 	rm -rf $(DESTDIR)$(LV2DIR)/$(BUNDLE)/modgui
+	rm -rf $(DESTDIR)$(LV2DIR)/$(BUNDLE)/darkglass-assets
 	rm -f $(DESTDIR)$(BINDIR)/x42-fil4$(EXE_EXT)
 	-rmdir $(DESTDIR)$(LV2DIR)/$(BUNDLE)
 	-rmdir $(DESTDIR)$(BINDIR)
@@ -367,6 +375,7 @@ clean:
 	rm -rf $(BUILDDIR)*.dSYM
 	rm -rf $(APPBLD)x42-*
 	rm -rf $(BUILDDIR)modgui
+	rm -rf $(BUILDDIR)darkglass-assets
 	-test -d $(APPBLD) && rmdir $(APPBLD) || true
 	-test -d $(BUILDDIR) && rmdir $(BUILDDIR) || true
 

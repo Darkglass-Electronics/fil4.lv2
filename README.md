@@ -8,6 +8,9 @@ fil4.lv2 - Parametric Equalizer
 **This fork contains changes that likely break the GUI and is not intended to be used with the GUI**
 
 List of changes so far:
+- Added darkglass-assets folder and dg:blockImageOn and dg:blockImageOff properties.
+  Note that darkglass-assets has it's own separate license
+- Added dg:EQBlock category
 - Added dg:abbreviation
 - Added lv2:shortName and notOnGUI property for some parameters
 - Changed bandwidth ports to [0, 1] "width"/"dial" ports
